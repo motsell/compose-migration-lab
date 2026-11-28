@@ -1,5 +1,7 @@
 # Restore PostgreSQL into a new Docker Compose project
 
+[Русский](README.ru.md)
+
 Move a Compose project to another directory and PostgreSQL may start with an empty database, even though the old volume still exists. This 10–15 minute drill creates that situation, restores a PostgreSQL custom archive into a separate volume, and checks the restored data after restarting the destination. It uses three synthetic rows, not a complete live-server migration.
 
 The scenario is in [`postgres-restore/`](postgres-restore/), using Ubuntu and the [official Killercoda asset layout](https://github.com/killercoda/scenario-examples/tree/main/upload-assets). Every lab operation begins with a visible terminal command; the launch runs no hidden foreground or background scripts. The GitHub version is ready for an isolated Linux VM. Hosted Killercoda availability has not yet been verified.
