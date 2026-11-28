@@ -1,0 +1,22 @@
+{
+  "title": "Move a PostgreSQL database between Compose projects",
+  "description": "A 10–15 minute restore drill: prove why a renamed Compose project starts empty, restore a custom PostgreSQL dump into a different volume, and check the data after restart.",
+  "details": {
+    "intro": { "text": "intro.md" },
+    "steps": [
+      { "title": "Create the source and a known dataset", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "Find the missing data in the new project", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "Restore a PostgreSQL custom backup", "text": "step3/text.md", "verify": "step3/verify.sh" },
+      { "title": "Restart the destination and prove persistence", "text": "step4/text.md", "verify": "step4/verify.sh" }
+    ],
+    "finish": { "text": "finish.md" },
+    "assets": {
+      "host01": [
+        { "file": "lab.sh", "target": "/tmp/motsell-compose-migration-assets", "chmod": "+x" },
+        { "file": "compose.yaml", "target": "/tmp/motsell-compose-migration-assets" },
+        { "file": "seed.sql", "target": "/tmp/motsell-compose-migration-assets" }
+      ]
+    }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

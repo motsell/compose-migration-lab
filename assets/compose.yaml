@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    network_mode: none
+    environment:
+      POSTGRES_USER: migration_lab
+      POSTGRES_DB: migration_lab
+      POSTGRES_PASSWORD: lab-only-not-a-production-secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "migration_lab", "-d", "migration_lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+volumes:
+  pgdata:
